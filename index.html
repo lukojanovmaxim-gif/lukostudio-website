@@ -521,19 +521,12 @@
 
 <script>
 (function(){
-  var f=document.getElementById('anfrage'); if(!f||!window.fetch) return;
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var btn=f.querySelector('button'), msg=f.querySelector('.form-msg');
-    btn.disabled=true; btn.textContent='Wird gesendet …';
-    fetch('https://formsubmit.co/ajax/maxim@lukostudio.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
-      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-      .then(function(){
-        [].forEach.call(f.querySelectorAll('label,button,.note,.form-title'),function(el){el.hidden=true;});
-        msg.textContent='Danke! Ihre Anfrage ist angekommen. Ich melde mich in der Regel noch am selben Tag bei Ihnen.';
-        msg.hidden=false;
-      })
-      .catch(function(){ f.submit(); });
+  var f=document.getElementById('anfrage'); if(!f) return;
+  f.addEventListener('submit',function(){
+    var btn=f.querySelector('button'); btn.disabled=true; btn.textContent='Wird gesendet …';
+  });
+  window.addEventListener('pageshow',function(){
+    var btn=f.querySelector('button'); btn.disabled=false; btn.textContent='Kostenlose Zusammenfassung anfragen';
   });
 })();
 </script>

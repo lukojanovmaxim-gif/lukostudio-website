@@ -231,7 +231,17 @@
   .contact .sub{font-size:17px;margin-bottom:26px}
   .contact .big{display:block;text-decoration:none;color:var(--ink);font-size:30px;font-weight:650;letter-spacing:-.02em;margin-bottom:4px;font-variant-numeric:tabular-nums}
   .contact .mail{display:block;text-decoration:none;color:var(--blue);font-size:19px;margin-bottom:28px;word-break:break-word}
-  .contact .btn{width:100%}
+  .contact .btn{width:100%;border:0;cursor:pointer;font-family:inherit}
+  .form{display:grid;gap:14px;border-top:1px solid var(--line);padding-top:24px}
+  .form-title{font-weight:600;color:var(--ink);font-size:17px}
+  .form label{display:grid;gap:6px;font-size:15px;font-weight:550;color:var(--ink)}
+  .form .opt{font-weight:400;color:var(--soft)}
+  .form input,.form textarea{font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);width:100%;min-width:0}
+  .form input:focus,.form textarea:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:transparent}
+  .form textarea{resize:vertical}
+  .form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .form .note{font-size:14px;color:var(--soft)}
+  .form-msg{font-size:16px;font-weight:550;color:var(--ink)}
 
   footer{border-top:1px solid var(--line);padding-block:30px 40px;font-size:14px;color:var(--soft)}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -481,7 +491,21 @@
         <p class="sub">Rufen Sie an oder schreiben Sie mir, gern auch für eine Ausschreibung, die Sie schon gefunden haben. Ich melde mich in der Regel am selben Tag.</p>
         <a class="big" href="tel:+4917634565255">0176 34565255</a>
         <a class="mail" href="mailto:maxim@lukostudio.com">maxim@lukostudio.com</a>
-        <a class="btn" href="mailto:maxim@lukostudio.com?subject=Kostenlose%20Zusammenfassung">Kostenlose Zusammenfassung anfragen</a>
+        <form class="form" id="anfrage" action="https://formsubmit.co/maxim@lukostudio.com" method="POST">
+          <p class="form-title">Oder direkt hier anfragen:</p>
+          <input type="hidden" name="_subject" value="Neue Anfrage über lukostudio.com">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://lukostudio.com/danke.html">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label>Ihr Name<input type="text" name="Name" required autocomplete="name"></label>
+          <label>Betrieb<input type="text" name="Betrieb" autocomplete="organization"></label>
+          <label>Telefon oder E-Mail<input type="text" name="Kontakt" required></label>
+          <label><span>Worum geht es? <span class="opt">(optional)</span></span><textarea name="Nachricht" rows="3" placeholder="z. B. Gewerk oder eine Ausschreibung, die Sie gefunden haben"></textarea></label>
+          <button class="btn" type="submit">Kostenlose Zusammenfassung anfragen</button>
+          <p class="note">Hinweise zum Datenschutz finden Sie <a href="datenschutz.html">hier</a>.</p>
+          <p class="form-msg" role="status" hidden></p>
+        </form>
       </div>
     </div>
   </section>
@@ -495,5 +519,23 @@
   </div>
 </footer>
 
+<script>
+(function(){
+  var f=document.getElementById('anfrage'); if(!f||!window.fetch) return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var btn=f.querySelector('button'), msg=f.querySelector('.form-msg');
+    btn.disabled=true; btn.textContent='Wird gesendet …';
+    fetch('https://formsubmit.co/ajax/maxim@lukostudio.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(){
+        [].forEach.call(f.querySelectorAll('label,button,.note,.form-title'),function(el){el.hidden=true;});
+        msg.textContent='Danke! Ihre Anfrage ist angekommen. Ich melde mich in der Regel noch am selben Tag bei Ihnen.';
+        msg.hidden=false;
+      })
+      .catch(function(){ f.submit(); });
+  });
+})();
+</script>
 </body>
 </html>

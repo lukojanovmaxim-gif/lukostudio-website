@@ -66,7 +66,7 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "Was kostet das?", "acceptedAnswer": {"@type": "Answer", "text": "Die Zusammenfassung ist immer kostenlos. Ihr erstes Angebot bereite ich ebenfalls kostenlos vor. Danach gibt es einen festen Preis pro Angebot und eine kleine Beteiligung nur dann, wenn Sie den Auftrag bekommen. Beides vereinbaren wir vorher schriftlich."}},
+        {"@type": "Question", "name": "Was kostet das?", "acceptedAnswer": {"@type": "Answer", "text": "Die Zusammenfassung ist immer kostenlos. Ihr erstes Angebot bereite ich ebenfalls kostenlos vor. Danach einzelne Angebote ab 390 € oder die Partnerschaft ab 290 € im Monat, monatlich kündbar, plus eine kleine Beteiligung nur bei Zuschlag. Alles vereinbaren wir vorher schriftlich."}},
         {"@type": "Question", "name": "Was muss ich selbst machen?", "acceptedAnswer": {"@type": "Answer", "text": "Sie schicken mir Ihre Firmendaten und Nachweise, kalkulieren Ihre Preise und unterschreiben am Ende. Alles andere bereite ich vor."}},
         {"@type": "Question", "name": "Was, wenn ich den Auftrag nicht bekomme?", "acceptedAnswer": {"@type": "Answer", "text": "Dann zahlen Sie keine Erfolgsbeteiligung. Einen Zuschlag kann niemand garantieren. Ich sorge dafür, dass Ihr Angebot vollständig und pünktlich ist."}},
         {"@type": "Question", "name": "Brauche ich eine Präqualifikation?", "acceptedAnswer": {"@type": "Answer", "text": "Nicht immer. Bei vielen Ausschreibungen reichen Eigenerklärungen. Ob eine Präqualifikation verlangt wird, steht in Ihrer Zusammenfassung."}},
@@ -157,6 +157,31 @@
   .btn.sm{white-space:nowrap}
   @media (max-width:760px){.top .phone{display:none}}
   @media (max-width:480px){.brand svg{height:12px !important}.btn.sm{padding:8px 13px;font-size:13px}}
+
+
+  /* ---------- Preise ---------- */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+  .plan{background:var(--white);border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:30px 28px;display:flex;flex-direction:column;gap:14px;min-width:0;position:relative}
+  .plan h3{font-size:20px}
+  .plan .for-who{font-size:15px;color:var(--soft);min-height:3em}
+  .plan .price{font-size:40px;font-weight:700;color:var(--ink);letter-spacing:-.03em;line-height:1}
+  .plan .price small{font-size:15px;font-weight:500;color:var(--soft);letter-spacing:0}
+  .plan .extra{font-size:14px;color:var(--soft);margin-top:-6px}
+  .plan ul{display:grid;gap:9px;font-size:15.5px;margin:4px 0 8px}
+  .plan li{display:flex;gap:9px;align-items:flex-start}
+  .plan li svg{flex:none;margin-top:4px;color:var(--good)}
+  .plan .btn{margin-top:auto;text-align:center;justify-content:center}
+  .plan.top{background:var(--ink);color:var(--navy-text);box-shadow:0 30px 60px -24px rgba(11,53,64,.55);transform:translateY(-8px)}
+  .plan.top h3,.plan.top .price{color:#fff}
+  .plan.top .for-who,.plan.top .price small,.plan.top .extra{color:#b9cbd0}
+  .plan.top li svg{color:#8fd3b0}
+  .plan.top .btn{background:#fff;color:var(--ink) !important}
+  .plan .badge{position:absolute;top:-13px;left:28px;background:#fff;color:var(--ink);font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;box-shadow:0 0 0 1px var(--line)}
+  .plans-note{margin-top:28px;font-size:15px;color:var(--soft);max-width:46em}
+  .seats{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--ink);background:var(--green-bg);padding:8px 14px;border-radius:999px;margin-top:18px}
+  .hero.banner .seats{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.22)}
+  .days{font-weight:700;color:#b5441f}
+  @media (max-width:980px){.plans{grid-template-columns:1fr}.plan.top{transform:none}}
 
   /* ---------- Kennen Sie das? ---------- */
   .pains{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
@@ -336,6 +361,7 @@
     <nav class="links" aria-label="Hauptnavigation">
       <a href="#leistung">Leistung</a>
       <a href="#beispiel">Beispiel</a>
+      <a href="#preise">Preise</a>
       <a href="#fragen">Fragen</a>
       <a class="phone" href="tel:+4917634565255">0176 34565255</a>
       <a class="btn sm" href="#kontakt">Kostenlos anfragen</a>
@@ -362,6 +388,7 @@
           <li><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="#0e4e5c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Ihr erstes Angebot bereite ich kostenlos vor</li>
           <li><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="#0e4e5c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Ein fester Ansprechpartner, kein Callcenter</li>
         </ul>
+        <p class="seats">Kostenloses erstes Angebot: nur für 3 neue Betriebe pro Monat</p>
       </div>
 
       <div class="person">
@@ -508,6 +535,57 @@
     </div>
   </section>
 
+
+  <section class="sec grey" id="preise">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Klare Preise, ohne Überraschungen</h2>
+        <p>Starten Sie kostenlos. Danach entscheiden Sie, ob Sie einzelne Angebote möchten oder mich laufend an Ihrer Seite haben.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <h3>Kennenlernen</h3>
+          <p class="for-who">Sie wollen erst sehen, wie ich arbeite.</p>
+          <p class="price">0 €</p>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Zusammenfassung jeder Ausschreibung, die Sie mir schicken</li>
+            <li><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Ihr erstes Angebot komplett vorbereitet</li>
+            <li><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Keine Beteiligung, kein Vertrag</li>
+          </ul>
+          <a class="btn line" href="#kontakt">Kostenlos starten</a>
+        </article>
+        <article class="plan top">
+          <span class="badge">Empfohlen</span>
+          <h3>Partner</h3>
+          <p class="for-who">Sie wollen regelmäßig öffentliche Aufträge, ohne selbst zu suchen.</p>
+          <p class="price">ab 290 € <small>/ Monat</small></p>
+          <p class="extra">plus 1 % vom Auftragswert, nur bei Zuschlag</p>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Jede Woche passende Ausschreibungen für Ihr Gewerk</li>
+            <li><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Zusammenfassungen ohne Begrenzung</li>
+            <li><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>1 Angebot pro Monat komplett vorbereitet</li>
+            <li><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Fristen im Blick, Erinnerung vor jeder Abgabe</li>
+            <li><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Monatlich kündbar</li>
+          </ul>
+          <a class="btn" href="#kontakt">Partner werden</a>
+        </article>
+        <article class="plan">
+          <h3>Einzelangebot</h3>
+          <p class="for-who">Sie haben eine Ausschreibung und brauchen nur dafür Hilfe.</p>
+          <p class="price">ab 390 €</p>
+          <p class="extra">plus 2 % vom Auftragswert, nur bei Zuschlag</p>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Zusammenfassung dieser Ausschreibung</li>
+            <li><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Angebot komplett vorbereitet</li>
+            <li><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Keine Laufzeit</li>
+          </ul>
+          <a class="btn line" href="#kontakt">Angebot anfragen</a>
+        </article>
+      </div>
+      <p class="plans-note">Den genauen Preis und die Beteiligung vereinbaren wir vor dem Start schriftlich, je nach Umfang der Ausschreibung. Es gibt keine versteckten Kosten.</p>
+    </div>
+  </section>
+
   <section class="sec" id="fragen">
     <div class="wrap">
       <div class="intro">
@@ -518,7 +596,7 @@
           <summary>Was kostet das?<span class="pm" aria-hidden="true"></span></summary>
           <div class="a">
             <p>Die Zusammenfassung ist immer kostenlos. Ihr erstes Angebot bereite ich ebenfalls kostenlos vor, damit Sie sehen, wie ich arbeite.</p>
-            <p>Danach gibt es einen festen Preis pro Angebot und eine kleine Beteiligung nur dann, wenn Sie den Auftrag bekommen. Beides vereinbaren wir vorher schriftlich. Es gibt keine versteckten Kosten und kein Abo.</p>
+            <p>Danach wählen Sie: einzelne Angebote ab 390 € oder die laufende Partnerschaft ab 290 € im Monat, monatlich kündbar. Dazu kommt eine kleine Beteiligung, aber nur, wenn Sie den Auftrag bekommen. Alles vereinbaren wir vorher schriftlich. <a href="#preise">Zu den Preisen</a></p>
           </div>
         </details>
         <details>
@@ -602,10 +680,11 @@ var STAND="04.12.2026";
   var heute=new Date(); heute.setHours(0,0,0,0);
   var offen=AUSSCHREIBUNGEN.filter(function(a){return new Date(a.frist+"T23:59:59")>=heute;}).slice(0,2);
   function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+  function tage(iso){return Math.max(0,Math.ceil((new Date(iso+'T23:59:59')-heute)/864e5));}
   function datum(iso){var p=iso.split('-');return p[2]+'.'+p[1]+'.'+p[0];}
   var html=offen.map(function(a){
     return '<article class="card"><span class="tag">'+esc(a.gewerk)+'</span><h3>'+esc(a.titel)+'</h3><p class="where">'+esc(a.ort)+'</p>'+
-      '<ul class="facts"><li><span>Frist</span><span>'+datum(a.frist)+'</span></li>'+a.fakten.map(function(f){return '<li><span>'+esc(f[0])+'</span><span'+(f[2]?' class="ok"':'')+'>'+esc(f[1])+'</span></li>';}).join('')+'</ul>'+
+      '<ul class="facts"><li><span>Frist</span><span>'+datum(a.frist)+' <span class="days">(noch '+tage(a.frist)+' Tage)</span></span></li>'+a.fakten.map(function(f){return '<li><span>'+esc(f[0])+'</span><span'+(f[2]?' class="ok"':'')+'>'+esc(f[1])+'</span></li>';}).join('')+'</ul>'+
       '<p class="verdict"'+(a.gut?'':' style="background:#fff6e0;color:#6b4e00"')+'>'+esc(a.einschaetzung)+'</p></article>';
   }).join('');
   html+='<article class="card cta-card"><h3>Ihr Gewerk ist nicht dabei?</h3><p>Ich suche gezielt für Ihren Betrieb. Sagen Sie mir Gewerk und Region, ich melde mich mit passenden Ausschreibungen.</p><a class="btn" href="#kontakt">Passende Aufträge finden</a></article>';

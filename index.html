@@ -86,11 +86,11 @@
     --line:#d9e1e4;
     --ink:#0b3540;
     --text:#34474d;
-    --soft:#617479;
+    --soft:#56686d;
     --blue:#0e4e5c;
     --green:#0e4e5c;
     --green-bg:#e2edef;
-    --good:#2e8b5a;
+    --good:#237249;
     --good-bg:#e6f3ec;
     --silver:#c5d0d5;
     --navy-text:#c5d3d7;
@@ -107,6 +107,8 @@
   /* ---------- Navigation ---------- */
   .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .nav>a[aria-label]{display:inline-flex;align-items:center;min-height:44px}
+  .btn{text-align:center}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:650;font-size:18px;letter-spacing:-.01em}
   .links{display:flex;align-items:center;gap:28px;font-size:15px}
   .links a{text-decoration:none;color:var(--soft)}

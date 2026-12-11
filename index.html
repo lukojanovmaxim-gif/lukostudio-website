@@ -277,6 +277,27 @@
   .who .foot{padding:16px 28px;font-size:14px;color:var(--soft);border-top:1px solid var(--line);background:#fbfcfd}
 
   /* Ablauf */
+  .muster-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+  .muster-grid > *{min-width:0}
+  .muster-grid h2{margin-bottom:14px}
+  .muster-list{list-style:none;display:grid;gap:14px;margin:22px 0 26px}
+  .muster-list li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:16.5px}
+  .muster-list b{display:block;color:var(--ink)}
+  .muster-list .n{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+  .muster-actions{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+  .muster-pdf{color:var(--ink);font-weight:600;text-underline-offset:3px}
+  .muster-note{font-size:13.5px;color:var(--soft);margin-top:16px}
+  .muster-paper{display:block;position:relative;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 40px 70px -30px rgba(11,53,64,.45),0 0 0 1px rgba(11,53,64,.08);max-height:620px;transition:transform .25s ease-out,box-shadow .25s}
+  .muster-paper img{display:block;width:100%;height:auto}
+  .muster-paper::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(rgba(255,255,255,0),#fff)}
+  .muster-paper .muster-open{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:1;background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;white-space:nowrap}
+  .muster-paper:hover{transform:translateY(-3px)}
+  @media (max-width:980px){.muster-grid{grid-template-columns:1fr;gap:36px}.muster-paper{max-height:440px}}
+  html.reveal .steps li{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+  html.reveal .steps.in li{opacity:1;transform:none}
+  html.reveal .steps.in li:nth-child(2){transition-delay:.12s}
+  html.reveal .steps.in li:nth-child(3){transition-delay:.24s}
+  html.reveal .steps.in li:nth-child(4){transition-delay:.36s}
   .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;counter-reset:s}
   .steps li{counter-increment:s;min-width:0}
   .steps li::before{content:counter(s);display:block;font-size:56px;font-weight:700;color:var(--line);letter-spacing:-.04em;line-height:1;margin-bottom:14px}
@@ -358,6 +379,7 @@
     .summary{padding:22px}
   }
 </style>
+<script>if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)&&"IntersectionObserver" in window&&Element.prototype.animate)document.documentElement.classList.add("reveal")</script>
 </head>
 <body>
 
@@ -428,6 +450,31 @@
         <li><h3>Entscheiden</h3><p>Passt ein Auftrag, geht es los. Passt keiner, ist nichts verloren.</p></li>
         <li><h3>Abgeben</h3><p>Ich fülle die Formblätter aus und stelle alles zusammen. Sie kalkulieren Ihre Preise, unterschreiben und reichen ein.</p></li>
       </ol>
+    </div>
+  </section>
+
+
+  <section class="sec" id="muster">
+    <div class="wrap muster-grid">
+      <div>
+        <h2>So sieht Ihre kostenlose Zusammenfassung aus</h2>
+        <p>Ein echtes Beispiel: die Ausschreibung der KVB für ihre Werkstatt in Merheim. Ich habe alle Vergabeunterlagen gelesen und das Wichtige auf eine Seite gebracht.</p>
+        <ul class="muster-list">
+          <li><span class="n" aria-hidden="true">✓</span><span><b>Eckdaten und Fristen</b>Was gemacht wird, wo, und bis wann abgegeben werden muss.</span></li>
+          <li><span class="n" aria-hidden="true">✓</span><span><b>Eignung und Unterlagen</b>Welche Umsätze, Referenzen und Formblätter verlangt sind.</span></li>
+          <li><span class="n" aria-hidden="true">✓</span><span><b>Nach dem Zuschlag</b>Versicherungen, Bürgschaften, Vertragsstrafen. Keine Überraschungen.</span></li>
+          <li><span class="n" aria-hidden="true">✓</span><span><b>Das Entscheidende in einem Satz</b>Damit Sie in zwei Minuten wissen, ob der Auftrag zu Ihnen passt.</span></li>
+        </ul>
+        <div class="muster-actions">
+          <a class="btn" href="#kontakt">Kostenlose Zusammenfassung anfragen</a>
+          <a class="muster-pdf" href="/beispiel-zusammenfassung.pdf" target="_blank" rel="noopener">Ganze Seite ansehen (PDF)</a>
+        </div>
+        <p class="muster-note">Frist war der 07.12.2026, das Verfahren ist abgeschlossen. Angaben ohne Gewähr, maßgeblich sind die Vergabeunterlagen.</p>
+      </div>
+      <a class="muster-paper" href="/beispiel-zusammenfassung.pdf" target="_blank" rel="noopener" aria-label="Beispiel-Zusammenfassung als PDF öffnen">
+        <img src="beispiel-zusammenfassung.jpg" width="1000" height="1413" loading="lazy" alt="Beispiel einer einseitigen Zusammenfassung: KVB VE315 Brandwand Innenausbau, Werkstatt Merheim, mit Eckdaten, Fristen, Eignung und Pflichten nach dem Zuschlag">
+        <span class="muster-open">Ganze Seite öffnen</span>
+      </a>
     </div>
   </section>
 
@@ -641,6 +688,11 @@ var STAND="04.12.2026";
       }
     });
   });
+  var steps=document.querySelector('.steps');
+  if(steps&&document.documentElement.classList.contains('reveal')){
+    var io2=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){steps.classList.add('in');io2.disconnect();}});},{threshold:.2});
+    io2.observe(steps);
+  }
   var cnts=document.querySelectorAll('.cnt'); if(!cnts.length||!('IntersectionObserver' in window)) return;
   var io=new IntersectionObserver(function(es){
     es.forEach(function(en){

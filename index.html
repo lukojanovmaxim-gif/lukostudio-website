@@ -113,7 +113,8 @@
   .links{display:flex;align-items:center;gap:28px;font-size:15px}
   .links a{text-decoration:none;color:var(--soft)}
   .links a:hover{color:var(--ink)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:var(--white) !important;text-decoration:none;font-weight:550;font-size:16px;padding:14px 24px;border-radius:999px;transition:background .2s}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:var(--white) !important;text-decoration:none;font-weight:550;font-size:16px;padding:14px 24px;border-radius:999px;transition:background .2s,transform .12s ease-out}
+  .btn:active{transform:scale(.96)}
   .btn:hover{background:var(--blue)}
   .btn.sm{padding:9px 16px;font-size:14px}
   .btn.line{background:transparent;color:var(--ink) !important;box-shadow:inset 0 0 0 1.5px var(--ink)}
@@ -293,6 +294,7 @@
   .faq summary .pm::after{transform:translate(-50%,-50%) rotate(90deg)}
   .faq details[open] .pm{transform:rotate(45deg)}
   .faq .a{padding:0 56px 26px 0;font-size:18px}
+  .faq .a{overflow:hidden}
   .faq .a p + p{margin-top:10px}
 
   /* Ehrlich gesagt */
@@ -612,12 +614,43 @@ var STAND="04.12.2026";
   function datum(iso){var p=iso.split('-');return p[2]+'.'+p[1]+'.'+p[0];}
   var html=offen.map(function(a){
     return '<article class="card"><span class="tag">'+esc(a.gewerk)+'</span><h3>'+esc(a.titel)+'</h3><p class="where">'+esc(a.ort)+'</p>'+
-      '<ul class="facts"><li><span>Frist</span><span>'+datum(a.frist)+' <span class="days">(noch '+tage(a.frist)+' Tage)</span></span></li>'+a.fakten.map(function(f){return '<li><span>'+esc(f[0])+'</span><span'+(f[2]?' class="ok"':'')+'>'+esc(f[1])+'</span></li>';}).join('')+'</ul>'+
+      '<ul class="facts"><li><span>Frist</span><span>'+datum(a.frist)+' <span class="days">(noch <span class="cnt" data-n="'+tage(a.frist)+'">'+tage(a.frist)+'</span> Tage)</span></span></li>'+a.fakten.map(function(f){return '<li><span>'+esc(f[0])+'</span><span'+(f[2]?' class="ok"':'')+'>'+esc(f[1])+'</span></li>';}).join('')+'</ul>'+
       '<p class="verdict"'+(a.gut?'':' style="background:#fff6e0;color:#6b4e00"')+'>'+esc(a.einschaetzung)+'</p></article>';
   }).join('');
   html+='<article class="card cta-card"><h3>Ihr Gewerk ist nicht dabei?</h3><p>Ich suche gezielt für Ihren Betrieb. Sagen Sie mir Gewerk und Region, ich melde mich mit passenden Ausschreibungen.</p><a class="btn" href="#kontakt">Passende Aufträge finden</a></article>';
   list.innerHTML=html;
   document.getElementById('tender-note').textContent='Stand: '+STAND+'. Alle Angaben aus den öffentlichen Vergabeunterlagen.';
+})();
+</script>
+<script>
+/* Bewegung: FAQ weich aufklappen, Tage-Zähler. Aus, wenn das Gerät "weniger Bewegung" will. */
+(function(){
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(calm||!Element.prototype.animate) return;
+  document.querySelectorAll('.faq details').forEach(function(d){
+    var sum=d.querySelector('summary'), a=d.querySelector('.a'); if(!sum||!a) return;
+    var busy=false;
+    sum.addEventListener('click',function(e){
+      e.preventDefault(); if(busy) return; busy=true;
+      if(!d.open){
+        d.open=true; var h=a.scrollHeight;
+        a.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.7,.2,1)'}).onfinish=function(){busy=false;};
+      }else{
+        var h2=a.scrollHeight;
+        a.animate([{height:h2+'px',opacity:1},{height:'0px',opacity:0}],{duration:200,easing:'ease-in'}).onfinish=function(){d.open=false;busy=false;};
+      }
+    });
+  });
+  var cnts=document.querySelectorAll('.cnt'); if(!cnts.length||!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(!en.isIntersecting) return; io.unobserve(en.target);
+      var el=en.target, n=+el.dataset.n, t0=null;
+      function step(t){ if(!t0) t0=t; var p=Math.min(1,(t-t0)/900); el.textContent=Math.round(n*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step); }
+      el.textContent='0'; requestAnimationFrame(step);
+    });
+  },{threshold:.6});
+  cnts.forEach(function(c){io.observe(c);});
 })();
 </script>
 </body>

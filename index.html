@@ -47,8 +47,6 @@
       "email": "maxim@lukostudio.com",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Deutz-Kalker Straße 60",
-        "postalCode": "50679",
         "addressLocality": "Köln",
         "addressRegion": "NRW",
         "addressCountry": "DE"
@@ -347,7 +345,7 @@
 
   footer{border-top:1px solid var(--line);padding-block:30px 40px;font-size:14px;color:var(--soft)}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  footer nav{display:flex;gap:24px}
+  footer nav{display:flex;gap:8px 24px;flex-wrap:wrap}
   footer nav a{text-decoration:none}
   footer nav a:hover{color:var(--ink)}
 
@@ -504,8 +502,9 @@
         <h2>Gerade offen</h2>
         <p>Echte Ausschreibungen aus der Region, so wie Sie sie von mir bekommen: das Wichtigste auf einen Blick, statt hunderter Seiten. Abgelaufene verschwinden automatisch.</p>
       </div>
-      <div class="cards" id="tender-list"></div>
+      <div class="cards" id="tender-list"><article class="card"><span class="tag">Tischler</span><h3>Tischlerarbeiten Lehr- und Forschungsforum</h3><p class="where">Universität Bonn, Campus Poppelsdorf</p><ul class="facts"><li><span>Frist</span><span>19.01.2027</span></li><li><span>Fragen bis</span><span>12.01.2027</span></li><li><span>Referenzen</span><span>3 vergleichbare</span></li><li><span>Zuschlag</span><span>nach Preis</span></li></ul><p class="verdict">Interessant für Betriebe mit Erfahrung im Innenausbau und drei passenden Referenzen.</p></article><article class="card"><span class="tag">Maler</span><h3>Malerarbeiten Neubau Grundschule</h3><p class="where">Kolpingstadt Kerpen, Sindorf</p><ul class="facts"><li><span>Frist</span><span>14.01.2027</span></li><li><span>Fragen bis</span><span>05.01.2027</span></li><li><span>Lose</span><span>Schule und Sporthalle</span></li><li><span>Referenzen</span><span>3, auf Anforderung</span></li></ul><p class="verdict">Zwei Lose, Eignung zunächst per Eigenerklärung. Die Zeit bis zur Abgabe ist knapp.</p></article></div><!--/tender-list-->
       <p class="week-note" id="tender-note"></p>
+      <p style="margin-top:14px"><a href="/ausschreibungen-handwerk-koeln-bonn-nrw.html">Alle 8 offenen Ausschreibungen ansehen</a></p>
     </div>
   </section>
 
@@ -658,29 +657,29 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Luko Studio, Maxim Lukojanov · Angebot nur für Gewerbetreibende</span>
-    <nav aria-label="Rechtliches"><a href="#ratgeber">Ratgeber</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <nav aria-label="Rechtliches"><a href="/ausschreibungen-handwerk-koeln-bonn-nrw.html">Ausschreibungen</a><a href="#ratgeber">Ratgeber</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
   </div>
 </footer>
 
 <script>
 /* Ausschreibungen: neue einfach oben eintragen. Abgelaufene (Frist vorbei) werden automatisch ausgeblendet. */
 var AUSSCHREIBUNGEN=[
-  {gewerk:"Maler",titel:"Malerarbeiten Neubau Grundschule",ort:"Kolpingstadt Kerpen, Sindorf",frist:"2027-01-14",fakten:[],einschaetzung:"Die Teilnahmebedingungen prüfe ich gern kostenlos für Ihren Betrieb.",gut:1},
-  {gewerk:"Tischler",titel:"Tischlerarbeiten Lehr- und Forschungsforum",ort:"Universität Bonn",frist:"2027-01-19",fakten:[],einschaetzung:"Die Teilnahmebedingungen prüfe ich gern kostenlos für Ihren Betrieb.",gut:1},
-  {gewerk:"Trockenbau",titel:"Trockenbauarbeiten TGA-Sanierung",ort:"Universitätsklinikum Düsseldorf",frist:"2027-01-19",fakten:[],einschaetzung:"Die Teilnahmebedingungen prüfe ich gern kostenlos für Ihren Betrieb.",gut:1},
-  {gewerk:"Maler",titel:"Malerarbeiten Erweiterung OGS Voiswinkel",ort:"Gemeinde Odenthal",frist:"2027-01-20",fakten:[],einschaetzung:"Die Teilnahmebedingungen prüfe ich gern kostenlos für Ihren Betrieb.",gut:1},
+  {gewerk:"Tischler",titel:"Tischlerarbeiten Lehr- und Forschungsforum",ort:"Universität Bonn, Campus Poppelsdorf",frist:"2027-01-19",fragen:"2027-01-12",umfang:"Wandbekleidungen, Einbaumöbel, Teeküchen und Fensterbänke im Neubau, Laufzeit 40 Wochen",verlangt:["3 vergleichbare Referenzen aus den letzten 5 Jahren","Haftpflichtversicherung mit 5 Mio. € Deckung","Angaben zu Umsatz und Beschäftigten der letzten 3 Jahre","Der Preis entscheidet"],fakten:[["Fragen bis","12.01.2027",0],["Referenzen","3 vergleichbare",0],["Zuschlag","nach Preis",0]],einschaetzung:"Interessant für Betriebe mit Erfahrung im Innenausbau und drei passenden Referenzen.",gut:1},
+  {gewerk:"Maler",titel:"Malerarbeiten Neubau Grundschule",ort:"Kolpingstadt Kerpen, Sindorf",frist:"2027-01-14",fragen:"2027-01-05",umfang:"Schulgebäude und Sporthalle in zwei Losen: Anstriche an Wänden und Decken, Lasuren auf Sichtbeton, Bodenbeschichtungen, Wandbeschriftungen",verlangt:["Eigenerklärung zur Eignung (Formblatt 124) mit dem Angebot","Freistellungsbescheinigung nach § 48b EStG mit dem Angebot","Auf Anforderung: 3 vergleichbare Referenzen aus den letzten 3 Geschäftsjahren"],fakten:[["Fragen bis","05.01.2027",0],["Lose","Schule und Sporthalle",0],["Referenzen","3, auf Anforderung",0]],einschaetzung:"Zwei Lose, Eignung zunächst per Eigenerklärung. Die Zeit bis zur Abgabe ist knapp.",gut:1},
+  {gewerk:"Trockenbau",titel:"Trockenbauarbeiten TGA-Sanierung",ort:"Universitätsklinikum Düsseldorf",frist:"2027-01-19",fragen:"2027-01-08",umfang:"Rund 183 Revisionsklappen in vorhandene Gipskartondecken einbauen, etwa 20 Rasterdeckenfelder herstellen, Flächen wiederherstellen",verlangt:["Vergleichbare Referenzen aus den letzten 3 Geschäftsjahren"],fakten:[["Fragen bis","08.01.2027",0]],einschaetzung:"Viel Kleinarbeit im Bestand eines Klinikums. Etwas für Betriebe, die das gewohnt sind.",gut:1},
+  {gewerk:"Maler",titel:"Malerarbeiten Erweiterung OGS Voiswinkel",ort:"Gemeinde Odenthal",frist:"2027-01-20",fragen:"2027-01-15",umfang:"Wände und Decken spachteln und beschichten, Laibungen, Fugen, Stahlzargen, Innentüren und Treppengeländer lackieren",verlangt:["Eignung per Eigenerklärung mit dem Angebot","Ein Auftrag für alles, keine Lose","Der niedrigste Preis entscheidet"],fakten:[["Fragen bis","15.01.2027",0],["Zuschlag","nach Preis",0]],einschaetzung:"Überschaubarer Auftrag an einer Grundschule, bei dem scharf kalkuliert werden muss.",gut:1},
   {gewerk:"Maler",titel:"Maler- und Lackierarbeiten Brandschutzsanierung Aggertalklinik",ort:"Engelskirchen, Deutsche Rentenversicherung Rheinland",frist:"2027-01-19",fakten:[],einschaetzung:"Die Teilnahmebedingungen prüfe ich gern kostenlos für Ihren Betrieb.",gut:0},
   {gewerk:"Tischler",titel:"Einbaumöbel GS Stakerseite",ort:"Stadt Kaarst",frist:"2027-01-27",fakten:[],einschaetzung:"Die Teilnahmebedingungen prüfe ich gern kostenlos für Ihren Betrieb.",gut:0},
   {gewerk:"Maler",titel:"Malerarbeiten Neubau OGGS Gewerbeschulstraße 109",ort:"Wuppertal, Gebäudemanagement der Stadt Wuppertal",frist:"2027-01-27",fakten:[],einschaetzung:"Die Teilnahmebedingungen prüfe ich gern kostenlos für Ihren Betrieb.",gut:0},
-  {gewerk:"Tischler",titel:"Innentüren Holz, Neubau Gebäude B Campus Deutz",ort:"TH Köln, BLB NRW Köln",frist:"2027-01-18",fakten:[],einschaetzung:"Größerer Auftrag. Ob er zu Ihrem Betrieb passt, prüfe ich gern kostenlos.",gut:0}
+  {gewerk:"Tischler",titel:"Innentüren Holz, Neubau Gebäude B Campus Deutz",ort:"TH Köln, BLB NRW Köln",frist:"2027-01-18",fragen:"2027-01-04",umfang:"70 Holztüren mit Stahl- oder Holzzarge, ein großer Teil mit Brandschutzanforderung, dazu ein Innenfenster",verlangt:["Eigenerklärung zur Eignung (Formblatt 124) oder Präqualifikation","5 % Sicherheit für die Vertragserfüllung ab 250.000 € Auftragssumme"],fakten:[["Fragen bis","04.01.2027",0]],einschaetzung:"Größerer Auftrag für Betriebe, die Brandschutztüren mit Nachweis liefern und einbauen können.",gut:0}
 ];
-var STAND="19.12.2026";
+var STAND="22.12.2026";
 (function(){
   var list=document.getElementById('tender-list'); if(!list) return;
   var heute=new Date(); heute.setHours(0,0,0,0);
   var offen=AUSSCHREIBUNGEN.filter(function(a){return new Date(a.frist+"T23:59:59")>=heute;}).slice(0,2);
   function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
-  function tage(iso){return Math.max(0,Math.ceil((new Date(iso+'T23:59:59')-heute)/864e5));}
+  function tage(iso){return Math.max(0,Math.round((new Date(iso+'T00:00:00')-heute)/864e5));}
   function datum(iso){var p=iso.split('-');return p[2]+'.'+p[1]+'.'+p[0];}
   var html=offen.map(function(a){
     return '<article class="card"><span class="tag">'+esc(a.gewerk)+'</span><h3>'+esc(a.titel)+'</h3><p class="where">'+esc(a.ort)+'</p>'+
@@ -689,7 +688,7 @@ var STAND="19.12.2026";
   }).join('');
   html+='<article class="card cta-card"><h3>Ihr Gewerk ist nicht dabei?</h3><p>Ich suche gezielt für Ihren Betrieb. Sagen Sie mir Gewerk und Region, ich melde mich mit passenden Ausschreibungen.</p><a class="btn" href="#kontakt">Passende Aufträge finden</a></article>';
   list.innerHTML=html;
-  document.getElementById('tender-note').textContent='Stand: '+STAND+'. Alle Angaben aus den öffentlichen Vergabeunterlagen.';
+  document.getElementById('tender-note').textContent='Stand: '+STAND+'. Verbindlich ist immer die amtliche Bekanntmachung.';
 })();
 </script>
 <script>

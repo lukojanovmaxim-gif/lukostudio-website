@@ -334,12 +334,20 @@
   .mailkopie:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
   .mailkopie.fertig{background:var(--good);border-color:var(--good);color:#fff}
   /* Ratgeber: schlichte Linkliste */
-  .leselinks{padding-block:56px;border-bottom:1px solid var(--line)}
-  .leselinks .wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:16px 48px;align-items:start}
-  .leselinks h2{font-size:24px;font-weight:700;letter-spacing:-.015em}
-  .leselinks ul{list-style:none}
-  .leselinks a{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-size:17px;text-underline-offset:3px}
-  @media (max-width:760px){.leselinks .wrap{grid-template-columns:1fr}}
+  .leselinks{padding-block:72px 0}
+  .leselinks h2{font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.02em;margin-bottom:28px}
+  .leselinks ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+  .leselinks a{display:block;height:100%;border-top:2px solid var(--ink);padding:18px 0 6px;text-decoration:none;color:var(--soft);font-size:17px;line-height:1.45;text-wrap:balance}
+  .leselinks b{display:block;font-size:20px;font-weight:650;letter-spacing:-.015em;color:var(--ink);margin-bottom:4px}
+  .leselinks a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+  @media (hover:hover){.leselinks b span{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:2px;transition:background-size .28s cubic-bezier(.2,.7,.2,1)}.leselinks a:hover b span{background-size:100% 2px}}
+  @media (max-width:760px){
+    .leselinks{padding-block:56px 0}
+    .leselinks h2{margin-bottom:16px}
+    .leselinks ul{grid-template-columns:1fr;gap:0;border-bottom:1px solid var(--line)}
+    .leselinks a{position:relative;border-top:1px solid var(--line);padding:16px 32px 16px 0}
+    .leselinks a::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;border:solid var(--ink);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+  }
   /* Stiftstrich unter Textlinks, nur mit Maus */
   @media (hover:hover){
     .links a:not(.btn),.contact .mail,footer nav a{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:3px;transition:background-size .28s cubic-bezier(.2,.7,.2,1),color .2s}
@@ -585,9 +593,9 @@
     <div class="wrap">
       <h2>Ratgeber für Ihr Gewerk</h2>
       <ul>
-        <li><a href="ratgeber-oeffentliche-auftraege-maler-nrw.html">Öffentliche Aufträge für Malerbetriebe in NRW</a></li>
-        <li><a href="ratgeber-oeffentliche-auftraege-tischler-nrw.html">Öffentliche Aufträge für Tischler und Schreiner in NRW</a></li>
-        <li><a href="ratgeber-oeffentliche-auftraege-trockenbau-nrw.html">Öffentliche Aufträge für Trockenbau in NRW</a></li>
+        <li><a href="ratgeber-oeffentliche-auftraege-maler-nrw.html"><b><span>Maler und Lackierer</span></b>Öffentliche Aufträge für Malerbetriebe in NRW</a></li>
+        <li><a href="ratgeber-oeffentliche-auftraege-tischler-nrw.html"><b><span>Tischler und Schreiner</span></b>Öffentliche Aufträge für Tischler und Schreiner in NRW</a></li>
+        <li><a href="ratgeber-oeffentliche-auftraege-trockenbau-nrw.html"><b><span>Trockenbau</span></b>Öffentliche Aufträge für Trockenbau in NRW</a></li>
       </ul>
     </div>
   </section>

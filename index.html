@@ -340,7 +340,17 @@
   .contact h3{font-size:28px;margin-bottom:8px}
   .contact .sub{font-size:17px;margin-bottom:26px}
   .contact .big{display:block;text-decoration:none;color:var(--ink);font-size:30px;font-weight:650;letter-spacing:-.02em;margin-bottom:4px;font-variant-numeric:tabular-nums}
-  .contact .mail{display:block;text-decoration:none;color:var(--blue);font-size:19px;margin-bottom:28px;word-break:break-word}
+  .contact .mail{text-decoration:none;color:var(--blue);font-size:19px;word-break:break-word}
+  .mailzeile{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;min-height:44px;margin-bottom:24px}
+  .mailkopie{font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:var(--white);border:1.5px solid var(--line);border-radius:999px;min-height:44px;min-width:104px;padding:0 16px;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .12s ease-out}
+  .mailkopie:active{transform:scale(.96)}
+  .mailkopie:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  .mailkopie.fertig{background:var(--good);border-color:var(--good);color:#fff}
+  /* Stiftstrich unter Textlinks, nur mit Maus */
+  @media (hover:hover){
+    .links a:not(.btn),.contact .mail,footer nav a{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:3px;transition:background-size .28s cubic-bezier(.2,.7,.2,1),color .2s}
+    .links a:not(.btn):hover,.contact .mail:hover,footer nav a:hover{background-size:100% 2px}
+  }
   .contact .btn{width:100%}
 
   footer{border-top:1px solid var(--line);padding-block:30px 40px;font-size:14px;color:var(--soft)}
@@ -646,7 +656,7 @@
         <h3>Sprechen wir kurz</h3>
         <p class="sub">Rufen Sie an oder schreiben Sie mir, gern auch für eine Ausschreibung, die Sie schon gefunden haben. Ich melde mich in der Regel am selben Tag.</p>
         <a class="big" href="tel:+4917634565255">0176 34565255</a>
-        <a class="mail" href="mailto:maxim@lukostudio.com">maxim@lukostudio.com</a>
+        <div class="mailzeile"><a class="mail" href="mailto:maxim@lukostudio.com">maxim@lukostudio.com</a><button class="mailkopie" type="button" aria-live="polite" hidden>Kopieren</button></div>
         <a class="btn" href="mailto:maxim@lukostudio.com?subject=Kostenlose%20Zusammenfassung&amp;body=Guten%20Tag%20Herr%20Lukojanov%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20eine%20kostenlose%20Zusammenfassung.%0A%0ABetrieb%3A%20%0AGewerk%3A%20%0ATelefon%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Kostenlose Zusammenfassung anfragen</a>
       </div>
     </div>
@@ -689,6 +699,19 @@ var STAND="23.12.2026";
   html+='<article class="card cta-card"><h3>Ihr Gewerk ist nicht dabei?</h3><p>Ich suche gezielt für Ihren Betrieb. Sagen Sie mir Gewerk und Region, ich melde mich mit passenden Ausschreibungen.</p><a class="btn" href="#kontakt">Passende Aufträge finden</a></article>';
   list.innerHTML=html;
   document.getElementById('tender-note').textContent='Stand: '+STAND+'. Verbindlich ist immer die amtliche Bekanntmachung.';
+})();
+</script>
+<script>
+/* E-Mail-Adresse kopieren, für Rechner ohne eingerichtetes Mailprogramm */
+(function(){
+  var k=document.querySelector('.mailkopie'); if(!k||!navigator.clipboard) return;
+  k.hidden=false; var t;
+  k.addEventListener('click',function(){
+    navigator.clipboard.writeText('maxim@lukostudio.com').then(function(){
+      k.textContent='Kopiert'; k.classList.add('fertig'); clearTimeout(t);
+      t=setTimeout(function(){k.textContent='Kopieren';k.classList.remove('fertig')},2500);
+    },function(){k.hidden=true});
+  });
 })();
 </script>
 <script>

@@ -339,14 +339,16 @@
   .leselinks ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
   .leselinks a{display:block;height:100%;border-top:2px solid var(--ink);padding:18px 0 6px;text-decoration:none;color:var(--soft);font-size:17px;line-height:1.45;text-wrap:balance}
   .leselinks b{display:block;font-size:20px;font-weight:650;letter-spacing:-.015em;color:var(--ink);margin-bottom:4px}
+  .leselinks a{position:relative;padding-right:32px}
+  .leselinks a::after{content:"";position:absolute;right:6px;top:28px;width:9px;height:9px;border:solid var(--ink);border-width:2px 2px 0 0;transform:rotate(45deg)}
   .leselinks a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
   @media (hover:hover){.leselinks b span{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:2px;transition:background-size .28s cubic-bezier(.2,.7,.2,1)}.leselinks a:hover b span{background-size:100% 2px}}
   @media (max-width:760px){
     .leselinks{padding-block:56px 0}
     .leselinks h2{margin-bottom:16px}
     .leselinks ul{grid-template-columns:1fr;gap:0;border-bottom:1px solid var(--line)}
-    .leselinks a{position:relative;border-top:1px solid var(--line);padding:16px 32px 16px 0}
-    .leselinks a::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;border:solid var(--ink);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+    .leselinks a::after{top:50%;margin-top:-5px}
+    .leselinks a{border-top:1px solid var(--line);padding:16px 32px 16px 0}
   }
   /* Stiftstrich unter Textlinks, nur mit Maus */
   @media (hover:hover){

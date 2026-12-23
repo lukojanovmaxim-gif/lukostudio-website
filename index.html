@@ -71,6 +71,7 @@
         {"@type": "Question", "name": "Was kostet das?", "acceptedAnswer": {"@type": "Answer", "text": "Die Zusammenfassung ist immer kostenlos. Ihr erstes Angebot bereite ich ebenfalls kostenlos vor. Danach einzelne Angebote ab 390 € oder die Partnerschaft ab 290 € im Monat, monatlich kündbar, plus eine kleine Beteiligung nur bei Zuschlag. Alles vereinbaren wir vorher schriftlich."}},
         {"@type": "Question", "name": "Was muss ich selbst machen?", "acceptedAnswer": {"@type": "Answer", "text": "Sie schicken mir Ihre Firmendaten und Nachweise, kalkulieren Ihre Preise und unterschreiben am Ende. Alles andere bereite ich vor."}},
         {"@type": "Question", "name": "Was, wenn ich den Auftrag nicht bekomme?", "acceptedAnswer": {"@type": "Answer", "text": "Dann zahlen Sie keine Erfolgsbeteiligung. Einen Zuschlag kann niemand garantieren. Ich sorge dafür, dass Ihr Angebot vollständig und pünktlich ist."}},
+        {"@type": "Question", "name": "Ist das nicht nur etwas für große Firmen?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Viele Ausschreibungen verlangen keinen Mindestumsatz und keine Bürgschaft. Ob das bei einem Auftrag so ist, steht in Ihrer Zusammenfassung."}},
         {"@type": "Question", "name": "Brauche ich eine Präqualifikation?", "acceptedAnswer": {"@type": "Answer", "text": "Nicht immer. Bei vielen Ausschreibungen reichen Eigenerklärungen. Ob eine Präqualifikation verlangt wird, steht in Ihrer Zusammenfassung."}},
         {"@type": "Question", "name": "Wie viel Zeit kostet mich das?", "acceptedAnswer": {"@type": "Answer", "text": "Für das erste Gespräch etwa 15 Minuten. Danach vor allem die Zeit für Ihre Preise und die Unterschrift."}}
       ]
@@ -188,10 +189,6 @@
   @media (max-width:980px){.plans{grid-template-columns:1fr}.plan.featured{transform:none}}
 
   /* ---------- Kennen Sie das? ---------- */
-  .pains{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-  .pain{background:var(--white);border-radius:18px;padding:26px 28px;box-shadow:0 0 0 1px var(--line);min-width:0}
-  .pain q{display:block;font-size:21px;font-weight:650;color:var(--ink);letter-spacing:-.015em;line-height:1.3;margin-bottom:10px;quotes:"„" "“"}
-  .pain p{font-size:16px}
 
   /* ---------- Aktuell offen ---------- */
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
@@ -207,9 +204,6 @@
   .week-note{margin-top:20px;font-size:14px;color:var(--soft)}
 
   /* ---------- Sie behalten die Kontrolle ---------- */
-  .control{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px;padding-top:32px;border-top:1px solid rgba(255,255,255,.18)}
-  .control b{display:block;color:#fff;font-size:17px;margin-bottom:4px}
-  .control span{font-size:16px}
 
   /* ---------- Abschluss-Banner ---------- */
   .final{background:linear-gradient(160deg,#0e4e5c,#0b3540);color:#d8e3e6;padding-block:80px}
@@ -219,7 +213,7 @@
   .final .actions{display:flex;gap:12px;flex-wrap:wrap}
   .final .btn{background:#fff;color:var(--ink) !important}
   .final .btn.line{background:transparent;color:#fff !important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
-  @media (max-width:980px){.cards{grid-template-columns:1fr}.pains{grid-template-columns:1fr}.control{grid-template-columns:1fr;gap:18px}}
+  @media (max-width:980px){.cards{grid-template-columns:1fr}}
 
   /* ---------- Für wen ---------- */
   .for{padding-block:36px;border-bottom:1px solid var(--line);background:var(--paper)}
@@ -317,13 +311,6 @@
   .faq .a{overflow:hidden}
   .faq .a p + p{margin-top:10px}
 
-  /* Ehrlich gesagt */
-  .honest{background:var(--ink);color:var(--navy-text)}
-  .honest .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:start}
-  .honest h2{color:var(--white);font-size:clamp(32px,4.4vw,50px);font-weight:700}
-  .honest p{font-size:20px;line-height:1.55}
-  .honest p + p{margin-top:18px}
-  .honest strong{color:var(--white);font-weight:600}
 
   /* Kontakt */
   .two{display:grid;grid-template-columns:1.1fr 1fr;gap:72px;align-items:start}
@@ -346,6 +333,13 @@
   .mailkopie:active{transform:scale(.96)}
   .mailkopie:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
   .mailkopie.fertig{background:var(--good);border-color:var(--good);color:#fff}
+  /* Ratgeber: schlichte Linkliste */
+  .leselinks{padding-block:56px;border-bottom:1px solid var(--line)}
+  .leselinks .wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:16px 48px;align-items:start}
+  .leselinks h2{font-size:24px;font-weight:700;letter-spacing:-.015em}
+  .leselinks ul{list-style:none}
+  .leselinks a{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-size:17px;text-underline-offset:3px}
+  @media (max-width:760px){.leselinks .wrap{grid-template-columns:1fr}}
   /* Stiftstrich unter Textlinks, nur mit Maus */
   @media (hover:hover){
     .links a:not(.btn),.contact .mail,footer nav a{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:3px;transition:background-size .28s cubic-bezier(.2,.7,.2,1),color .2s}
@@ -363,7 +357,7 @@
 
   /* ---------- Responsive ---------- */
   @media (max-width:980px){
-    .hero .wrap,.example,.two,.honest .wrap{grid-template-columns:1fr;gap:48px}
+    .hero .wrap,.example,.two{grid-template-columns:1fr;gap:48px}
     .person{justify-self:start;max-width:260px}
     .summary{justify-self:start}
     .steps{grid-template-columns:1fr 1fr}
@@ -487,26 +481,7 @@
     </div>
   </section>
 
-
-  <section class="sec grey" id="bekannt">
-    <div class="wrap">
-      <div class="intro">
-        <h2>Kommt Ihnen das bekannt vor?</h2>
-        <p>Viele gute Betriebe lassen öffentliche Aufträge aus den gleichen Gründen liegen.</p>
-      </div>
-      <div class="pains">
-        <div class="pain"><q>Für hundert Seiten Unterlagen habe ich keine Zeit.</q><p>Ich lese alles und schreibe Ihnen das Wichtige auf eine Seite. Kostenlos.</p></div>
-        <div class="pain"><q>Das ist doch nur was für die Großen.</q><p>Viele Ausschreibungen verlangen keinen Mindestumsatz und keine Bürgschaft. Ob das bei einem Auftrag so ist, steht in Ihrer Zusammenfassung.</p></div>
-        <div class="pain"><q>Ein falsches Kreuz, und das Angebot fliegt raus.</q><p>Genau dafür bin ich da: Ich fülle die Formblätter aus und prüfe, dass nichts fehlt.</p></div>
-        <div class="pain"><q>Am Ende gewinnt eh der Billigste.</q><p>Oft entscheidet der Preis, ja. Aber den bestimmen Sie. Ich sorge dafür, dass Ihr Angebot überhaupt gewertet wird.</p></div>
-      </div>
-    </div>
-  </section>
-
-
-
-
-  <section class="sec" id="beispiel">
+  <section class="sec grey" id="beispiel">
     <div class="wrap">
       <div class="intro">
         <h2>Gerade offen</h2>
@@ -518,12 +493,7 @@
     </div>
   </section>
 
-
-
-
-
-
-  <section class="sec grey" id="preise">
+  <section class="sec" id="preise">
     <div class="wrap">
       <div class="intro">
         <h2>Klare Preise, ohne Überraschungen</h2>
@@ -573,7 +543,7 @@
     </div>
   </section>
 
-  <section class="sec" id="fragen">
+  <section class="sec grey" id="fragen">
     <div class="wrap">
       <div class="intro">
         <h2>Häufige Fragen</h2>
@@ -595,6 +565,10 @@
           <div class="a"><p>Dann zahlen Sie keine Erfolgsbeteiligung. Einen Zuschlag kann niemand garantieren, weil meist der Preis entscheidet. Ich sorge dafür, dass Ihr Angebot vollständig und pünktlich ist und nicht schon an Formfehlern scheitert.</p></div>
         </details>
         <details>
+          <summary>Ist das nicht nur etwas für große Firmen?<span class="pm" aria-hidden="true"></span></summary>
+          <div class="a"><p>Nein. Viele Ausschreibungen verlangen keinen Mindestumsatz und keine Bürgschaft. Ob das bei einem Auftrag so ist, steht in Ihrer Zusammenfassung.</p></div>
+        </details>
+        <details>
           <summary>Brauche ich eine Präqualifikation?<span class="pm" aria-hidden="true"></span></summary>
           <div class="a"><p>Nicht immer. Bei vielen Ausschreibungen reichen Eigenerklärungen. Ob eine Präqualifikation verlangt wird, steht in Ihrer Zusammenfassung.</p></div>
         </details>
@@ -607,36 +581,17 @@
   </section>
 
 
-  <section class="sec grey" id="ratgeber">
+  <section class="leselinks" id="ratgeber">
     <div class="wrap">
-      <div class="intro">
-        <h2>Ratgeber für Ihr Gewerk</h2>
-        <p>Wo Sie öffentliche Aufträge in NRW finden, welche Nachweise verlangt werden und woran Angebote am häufigsten scheitern.</p>
-      </div>
-      <div class="cards">
-        <article class="card"><span class="tag">Maler und Lackierer</span><h3><a href="ratgeber-oeffentliche-auftraege-maler-nrw.html">Öffentliche Aufträge für Malerbetriebe in NRW</a></h3><p>Der Ablauf in 5 Schritten, was seit 2026 neu ist und die häufigsten Ausschlussgründe.</p></article>
-        <article class="card"><span class="tag">Tischler und Schreiner</span><h3><a href="ratgeber-oeffentliche-auftraege-tischler-nrw.html">Öffentliche Aufträge für Tischler und Schreiner in NRW</a></h3><p>Türen, Fenster, Einbauten: worauf es bei Fabrikatsangaben und Brandschutz-Nachweisen ankommt.</p></article>
-        <article class="card"><span class="tag">Trockenbau</span><h3><a href="ratgeber-oeffentliche-auftraege-trockenbau-nrw.html">Öffentliche Aufträge für Trockenbau in NRW</a></h3><p>Wände, Decken, Akustik: Systemnachweise, Bieterangaben und typische Fehler im Leistungsverzeichnis.</p></article>
-      </div>
+      <h2>Ratgeber für Ihr Gewerk</h2>
+      <ul>
+        <li><a href="ratgeber-oeffentliche-auftraege-maler-nrw.html">Öffentliche Aufträge für Malerbetriebe in NRW</a></li>
+        <li><a href="ratgeber-oeffentliche-auftraege-tischler-nrw.html">Öffentliche Aufträge für Tischler und Schreiner in NRW</a></li>
+        <li><a href="ratgeber-oeffentliche-auftraege-trockenbau-nrw.html">Öffentliche Aufträge für Trockenbau in NRW</a></li>
+      </ul>
     </div>
   </section>
 
-  <section class="sec honest">
-    <div class="wrap">
-      <h2>Ehrlich gesagt</h2>
-      <div>
-        <p>Einen Zuschlag kann niemand garantieren. Meist entscheidet am Ende der Preis, und den bestimmen Sie.</p>
-        <p><strong>Was ich zusage:</strong> Ihr Angebot ist vollständig, richtig ausgefüllt und pünktlich. Denn unvollständige Angebote werden ausgeschlossen, bevor überhaupt jemand auf den Preis schaut.</p>
-      </div>
-    </div>
-    <div class="wrap" style="display:block">
-      <div class="control">
-        <div><b>Sie bestimmen den Preis.</b><span>Ihre Kalkulation bleibt Ihre Entscheidung.</span></div>
-        <div><b>Sie unterschreiben.</b><span>Ohne Ihre Freigabe geht nichts raus.</span></div>
-        <div><b>Keine Rechtsberatung.</b><span>Bei Rechtsfragen verweise ich an einen Anwalt.</span></div>
-      </div>
-    </div>
-  </section>
 
   <!-- ================= ENDE HAUPTTEIL ================= -->
 
@@ -666,7 +621,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Luko Studio, Maxim Lukojanov · Angebot nur für Gewerbetreibende</span>
+    <span>© 2026 Luko Studio, Maxim Lukojanov · Angebot nur für Gewerbetreibende, keine Rechtsberatung</span>
     <nav aria-label="Rechtliches"><a href="/ausschreibungen-handwerk-koeln-bonn-nrw.html">Ausschreibungen</a><a href="#ratgeber">Ratgeber</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
   </div>
 </footer>
